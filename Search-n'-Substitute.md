@@ -7,6 +7,8 @@ At its most basic, after you type `/` you can type a string you want to find and
 
 Now you can hit `n` to go to the **next** match. How do we go to a previous match? Well, vim seems to mix its input metaphors occasionally, so in this case we do the opposite by pressing Shift. That is, `n` is next and `Shift-n` is the opposite. Vim saves your last search, so you can hit `n` or `N` again to go to the next instance even after editing text or moving elsewhere. 
 
+As you jump around a file in this way, you can also use `C-o` to go "out" to where you were before, and `C-i` to go back "in" to where you got out of. This mirrors the behavior of `n`/`N` but works with many movement commands even across files. You can press \`\` to go back to where you were before the search. 
+
 This basic search method isn't great: if you type something that matches nothing, you won't find out until after you hit enter. To fix this, we type `:set incsearch` for "Incremental Search". From now on, searches will update as we type them. If as we type our search stops yielding results, we'll know it's either not here or we misspelled it. We can save this behavior by putting it into our `.vimrc` or `init.vim`:
 
 ```
@@ -60,4 +62,16 @@ Once we match a pattern we could also replace it with something else using the `
 We can add some _flags_ to the end of the command to subtly change it.
   -  `g` (for _global_) will match all instances and not just the first on a line
   - `c` will prompt you to _confirm_ each change. 
-  - `i` will ignore case in the pattern string 
+  - `i` will _ignore_ case of the pattern string; `I` does the opposite. 
+
+Let's look at a simple example. Suppose you wrote a report where you refer to yourself in the singular, but then last minute your friend asks if they can form a team with you to freeload off your hard work. You begrudgingly accept, but now you need to change all uses of "I" into "we". One reasonable way (though not the best) is with the following: 
+
+```
+:s/I/we/gc
+```
+
+This will match capital "I" in proper nouns and the start of sentences, so we want to confirm each case. A single line may have multiple instances of the letter "I", so we modify our search to be global. 
+
+-----------
+
+And that's it! There's a lot more that you can do with regular expressions and vim, but you'll learn as you find the need for more power. Once we learn how to use plugins we'll have even more flexible types of search across all kinds of contexts. 
