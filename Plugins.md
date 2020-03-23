@@ -1,4 +1,4 @@
-While vim seems jampacked with features, it's actually fairly small compared to the universe of plugins that are available for it.
+While vim seems jam-packed with features, it's actually fairly small compared to the universe of plugins that are available for it.
 
 There are half a dozen different plugin managers, but we're going to use [Vim-Plug](https://github.com/junegunn/vim-plug).
 It's fairly well behaved, supports everything, and has nice customization features as you become a more advanced vim user.
