@@ -55,7 +55,7 @@ Here, the variable `g:NERDSpaceDelims` appears to be a boolean; 1 for True and 0
 So if you want to change the behaviour to *not* insert spaces after comment markers you can change this value to be 0:
 
 ```
-" Don't add spaces after comment delimiters by default
+" Don't add spaces after comment delimiters
 let g:NERDSpaceDelims = 0
 ```
 
